@@ -6,3 +6,8 @@
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Personal assistant settings and local worktrees
+.claude/settings.local.json
+CLAUDE.local.md
+.worktrees/

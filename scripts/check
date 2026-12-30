@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+for file in README.md AGENTS.md CLAUDE.md .github/copilot-instructions.md; do
+    if [ ! -s "$file" ]; then
+        echo "Missing or empty $file" >&2
+        exit 1
+    fi
+done
+grep -Fxq '@AGENTS.md' CLAUDE.md
+grep -Fq '(../AGENTS.md)' .github/copilot-instructions.md
+git diff --check
+git diff --cached --check
+if [ "$#" -gt 0 ]; then
+    git diff --check "$1" HEAD
+fi
+echo "Assistant instructions and Git whitespace checks passed."
